@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Sales Chatbot — El Fennir | Turn Visitors Into Customers</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a2e;--purple:#8b5cf6;--purple2:#a78bfa;--purple3:#6d28d9;--text:#e2e8f0;--text2:#94a3b8;--white:#fff;--green:#22c55e;--border:#2a2a3e}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--purple2);text-decoration:none}
+a:hover{color:var(--white)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;background:rgba(10,10,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.2rem;font-weight:700;color:var(--white)}
+.logo span{color:var(--purple)}
+nav a.cta-nav{background:var(--purple);color:var(--white);padding:.5rem 1.2rem;border-radius:8px;font-weight:600;font-size:.9rem;transition:all .3s}
+nav a.cta-nav:hover{background:var(--purple3);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(139,92,246,.12) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(109,40,217,.08) 0%,transparent 40%);pointer-events:none}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;line-height:1.1;max-width:800px;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--white) 0%,var(--purple2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(1rem,2vw,1.3rem);color:var(--text2);max-width:600px;margin-bottom:2.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--purple),var(--purple3));color:var(--white);padding:1rem 2rem;border-radius:12px;font-size:1.1rem;font-weight:700;transition:all .3s;box-shadow:0 0 40px rgba(139,92,246,.3)}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(139,92,246,.5);color:var(--white)}
+.hero-badge{display:inline-block;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);color:var(--purple2);padding:.4rem 1rem;border-radius:50px;font-size:.85rem;margin-bottom:1.5rem;font-weight:500}
+.hero-stats{display:flex;gap:3rem;margin-top:3rem;flex-wrap:wrap;justify-content:center}
+.hero-stats div{text-align:center}
+.hero-stats strong{display:block;font-size:1.8rem;color:var(--white)}
+.hero-stats span{font-size:.85rem;color:var(--text2)}
+
+/* SECTION COMMON */
+section{padding:5rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-title{text-align:center;font-size:clamp(1.6rem,3vw,2.5rem);font-weight:800;margin-bottom:.8rem;color:var(--white)}
+.section-sub{text-align:center;color:var(--text2);max-width:600px;margin:0 auto 3rem;font-size:1.05rem}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .3s}
+.feature-card:hover{border-color:var(--purple);transform:translateY(-4px);box-shadow:0 8px 30px rgba(139,92,246,.1)}
+.feature-icon{width:48px;height:48px;border-radius:12px;background:rgba(139,92,246,.12);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.feature-card h3{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.feature-card p{color:var(--text2);font-size:.9rem}
+
+/* HOW IT WORKS */
+.how-section{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;counter-reset:step}
+.step{text-align:center;position:relative;padding:2rem 1.5rem}
+.step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--purple3));color:var(--white);font-size:1.3rem;font-weight:800;margin:0 auto 1.2rem}
+.step h3{color:var(--white);margin-bottom:.5rem;font-size:1.05rem}
+.step p{color:var(--text2);font-size:.9rem}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;align-items:start}
+.price-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:2.5rem;position:relative;transition:all .3s}
+.price-card:hover{transform:translateY(-4px)}
+.price-card.popular{border-color:var(--purple);box-shadow:0 0 40px rgba(139,92,246,.15)}
+.price-card.popular::after{content:'MOST POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--purple),var(--purple3));color:var(--white);padding:.3rem 1rem;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:.05em}
+.price-card h3{font-size:1rem;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.price-amount{font-size:2.5rem;font-weight:800;color:var(--white);margin-bottom:.3rem}
+.price-amount span{font-size:1rem;color:var(--text2);font-weight:400}
+.price-card ul{list-style:none;margin:1.5rem 0;display:flex;flex-direction:column;gap:.7rem}
+.price-card li{color:var(--text2);font-size:.9rem;display:flex;align-items:flex-start;gap:.5rem}
+.price-card li::before{content:'';display:inline-block;width:18px;height:18px;min-width:18px;border-radius:50%;background:rgba(34,197,94,.15);margin-top:2px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2322c55e'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");background-size:12px;background-repeat:no-repeat;background-position:center}
+.price-btn{display:block;text-align:center;padding:.9rem;border-radius:12px;font-weight:700;font-size:.95rem;margin-top:1.5rem;transition:all .3s;border:2px solid var(--border);color:var(--white)}
+.price-btn:hover{border-color:var(--purple);color:var(--white);transform:translateY(-1px)}
+.price-card.popular .price-btn{background:linear-gradient(135deg,var(--purple),var(--purple3));border-color:transparent}
+.price-card.popular .price-btn:hover{box-shadow:0 0 30px rgba(139,92,246,.3)}
+
+/* CTA SECTION */
+.cta-section{text-align:center;background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(109,40,217,.05))}
+.cta-section h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:var(--white);margin-bottom:1rem}
+.cta-section p{color:var(--text2);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cta-buttons a{padding:.8rem 1.5rem;border-radius:10px;font-weight:600;font-size:.95rem;transition:all .3s}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple3));color:var(--white)}
+.btn-primary:hover{box-shadow:0 0 30px rgba(139,92,246,.4);color:var(--white)}
+.btn-secondary{border:1px solid var(--border);color:var(--text)}
+.btn-secondary:hover{border-color:var(--purple);color:var(--white)}
+
+/* FOOTER */
+footer{padding:2rem;text-align:center;border-top:1px solid var(--border);color:var(--text2);font-size:.85rem}
+footer a{color:var(--purple2)}
+
+/* ============ CHATBOT WIDGET ============ */
+.chat-bubble{position:fixed;bottom:24px;right:24px;z-index:9999;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--purple3));display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(139,92,246,.4);transition:transform .3s}
+.chat-bubble:hover{transform:scale(1.08)}
+.chat-bubble svg{width:28px;height:28px;fill:var(--white);transition:all .3s}
+.chat-bubble.open svg.icon-chat{display:none}
+.chat-bubble.open svg.icon-close{display:block}
+.chat-bubble svg.icon-close{display:none}
+.chat-bubble::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(139,92,246,.4);animation:pulse-ring 2s infinite}
+.chat-bubble.open::after{display:none}
+@keyframes pulse-ring{0%{transform:scale(1);opacity:1}100%{transform:scale(1.4);opacity:0}}
+
+.chat-window{position:fixed;bottom:100px;right:24px;z-index:9998;width:380px;max-height:560px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(20px) scale(.95);pointer-events:none;transition:all .3s ease}
+.chat-window.open{opacity:1;transform:translateY(0) scale(1);pointer-events:all}
+
+.chat-header{padding:1rem 1.2rem;background:linear-gradient(135deg,var(--purple3),#4c1d95);display:flex;align-items:center;gap:.8rem}
+.chat-avatar{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.chat-header-info h4{color:var(--white);font-size:.95rem}
+.chat-header-info span{color:rgba(255,255,255,.6);font-size:.75rem;display:flex;align-items:center;gap:4px}
+.chat-header-info span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+
+.chat-body{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem;min-height:300px;max-height:380px}
+.chat-body::-webkit-scrollbar{width:4px}
+.chat-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+.msg{max-width:85%;padding:.7rem 1rem;border-radius:16px;font-size:.88rem;line-height:1.5;animation:msg-in .3s ease}
+@keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{background:var(--bg3);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:linear-gradient(135deg,var(--purple),var(--purple3));color:var(--white);align-self:flex-end;border-bottom-right-radius:4px}
+
+.msg-options{display:flex;flex-wrap:wrap;gap:.5rem;align-self:flex-start;animation:msg-in .3s ease}
+.msg-options button{background:transparent;border:1px solid var(--purple);color:var(--purple2);padding:.45rem .9rem;border-radius:50px;font-size:.82rem;cursor:pointer;transition:all .2s;font-family:inherit}
+.msg-options button:hover{background:var(--purple);color:var(--white)}
+
+.typing{display:flex;gap:4px;align-self:flex-start;padding:.8rem 1rem;background:var(--bg3);border-radius:16px;border-bottom-left-radius:4px}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--text2);animation:typing-dot 1.4s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes typing-dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+.chat-input-area{padding:.8rem;border-top:1px solid var(--border);display:flex;gap:.5rem}
+.chat-input-area input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem;color:var(--text);font-size:.88rem;font-family:inherit;outline:none}
+.chat-input-area input:focus{border-color:var(--purple)}
+.chat-input-area button{background:var(--purple);border:none;color:var(--white);width:38px;height:38px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.chat-input-area button:hover{background:var(--purple3)}
+.chat-input-area button svg{width:18px;height:18px;fill:var(--white)}
+
+/* RESPONSIVE */
+@media(max-width:500px){
+  .chat-window{right:8px;left:8px;bottom:90px;width:auto;max-height:70vh}
+  .hero-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">el <span>fennir</span> .ai</div>
+  <a href="https://revolut.me/yelfennir" class="cta-nav" target="_blank">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">AI-Powered Sales Automation</div>
+  <h1>Turn Every Website Visitor Into a Customer</h1>
+  <p>AI Sales Chatbot that qualifies leads, answers questions, and books meetings &mdash; while you sleep.</p>
+  <a href="#" class="hero-cta" onclick="toggleChat();return false">Try it now &rarr; Click the chat bubble</a>
+  <div class="hero-stats">
+    <div><strong>3x</strong><span>More leads captured</span></div>
+    <div><strong>24/7</strong><span>Always online</span></div>
+    <div><strong>40%</strong><span>Higher conversion</span></div>
+    <div><strong>&lt;2s</strong><span>Response time</span></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="section-inner">
+    <h2 class="section-title">Everything You Need to Convert More</h2>
+    <p class="section-sub">A complete AI sales assistant that works while you focus on running your business.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&#9889;</div>
+        <h3>Lead Qualification</h3>
+        <p>Automatically asks the right qualifying questions to identify high-value prospects before they reach your team.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127760;</div>
+        <h3>24/7 Availability</h3>
+        <p>Never miss a lead again. Your AI assistant works around the clock, capturing opportunities at 3am or on holidays.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127463;</div>
+        <h3>Multi-language</h3>
+        <p>Automatically detects visitor language and responds in Finnish, English, Swedish, or any language you need.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128197;</div>
+        <h3>Meeting Booking</h3>
+        <p>Integrates with Calendly, Google Calendar, or your booking system to schedule meetings directly in the chat.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128200;</div>
+        <h3>CRM Sync</h3>
+        <p>Pushes qualified leads directly to your CRM: HubSpot, Pipedrive, Salesforce, or any tool via API.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127912;</div>
+        <h3>Custom Branding</h3>
+        <p>Fully customizable colors, logo, and personality to match your website and brand voice perfectly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#129309;</div>
+        <h3>Smart Handoff</h3>
+        <p>Knows when to escalate to a human agent, passing full conversation context for a seamless transition.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128202;</div>
+        <h3>Analytics Dashboard</h3>
+        <p>See conversion rates, common questions, drop-off points, and ROI metrics in a real-time dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-inner">
+    <h2 class="section-title">Live in 48 Hours</h2>
+    <p class="section-sub">From zero to a fully trained AI sales agent on your website.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Discovery Call</h3>
+        <p>We learn your business, customers, and sales process in a 30-min call.</p>
+      </div>
+      <div class="step">
+        <h3>AI Training</h3>
+        <p>We train the chatbot on your services, pricing, and FAQs.</p>
+      </div>
+      <div class="step">
+        <h3>Embed &amp; Launch</h3>
+        <p>One line of code on your website. We handle everything.</p>
+      </div>
+      <div class="step">
+        <h3>Optimize &amp; Scale</h3>
+        <p>We monitor performance and improve conversion weekly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="section-inner">
+    <h2 class="section-title">Simple, Transparent Pricing</h2>
+    <p class="section-sub">Start small, scale as you grow. No hidden fees.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price-amount">&euro;299 <span>/month</span></div>
+        <ul>
+          <li>1 website</li>
+          <li>500 conversations/month</li>
+          <li>Lead qualification flows</li>
+          <li>Email notifications</li>
+          <li>Basic analytics</li>
+          <li>Email support</li>
+        </ul>
+        <a href="https://revolut.me/yelfennir" target="_blank" class="price-btn">Get Started</a>
+      </div>
+      <div class="price-card popular">
+        <h3>Business</h3>
+        <div class="price-amount">&euro;599 <span>/month</span></div>
+        <ul>
+          <li>3 websites</li>
+          <li>Unlimited conversations</li>
+          <li>CRM integration</li>
+          <li>Calendar booking</li>
+          <li>Multi-language support</li>
+          <li>Priority support</li>
+          <li>Weekly optimization</li>
+        </ul>
+        <a href="https://revolut.me/yelfennir" target="_blank" class="price-btn">Get Started</a>
+      </div>
+      <div class="price-card">
+        <h3>Enterprise</h3>
+        <div class="price-amount">&euro;1,499 <span>/month</span></div>
+        <ul>
+          <li>Unlimited websites</li>
+          <li>Custom AI training</li>
+          <li>Full API access</li>
+          <li>White-label option</li>
+          <li>Dedicated account manager</li>
+          <li>Custom integrations</li>
+          <li>SLA guarantee</li>
+        </ul>
+        <a href="https://revolut.me/yelfennir" target="_blank" class="price-btn">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-inner">
+    <h2>Ready to Stop Losing Leads?</h2>
+    <p>Book a free 15-minute call and see how AI can transform your sales process.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/358466109064" target="_blank" class="btn-primary">WhatsApp Us</a>
+      <a href="mailto:yassinfennir@gmail.com" class="btn-secondary">Email Us</a>
+      <a href="https://elfennir.com" target="_blank" class="btn-secondary">See Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2026 El Fennir Digital Agency &mdash; <a href="https://elfennir.com" target="_blank">elfennir.com</a> &middot; Espoo, Finland
+</footer>
+
+<!-- CHAT BUBBLE -->
+<div class="chat-bubble" id="chatBubble" onclick="toggleChat()">
+  <svg class="icon-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.2L4 17.2V4h16v12z"/><path d="M7 9h10v2H7zm0-3h10v2H7zm0 6h7v2H7z"/></svg>
+  <svg class="icon-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+</div>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">&#129302;</div>
+    <div class="chat-header-info">
+      <h4>El Fennir AI Assistant</h4>
+      <span>Online now</span>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-input-area">
+    <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendUserInput()">
+    <button onclick="sendUserInput()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const body = document.getElementById('chatBody');
+  const input = document.getElementById('chatInput');
+  let state = 'init';
+  let selectedService = '';
+  let businessType = '';
+  let customerCount = '';
+  let challenge = '';
+
+  const services = {
+    'AI Chatbot': {price: 'from \u20ac299/mo', desc: 'A custom AI chatbot trained on your business, qualifying leads and booking meetings 24/7.'},
+    'Website': {price: 'from \u20ac599 one-time', desc: 'A modern, fast, SEO-optimized website that converts visitors into customers.'},
+    'Voice Agent': {price: 'from \u20ac499/mo', desc: 'An AI voice agent that handles phone calls, takes orders, and answers customer questions.'},
+    'Automation': {price: 'from \u20ac300 + \u20ac80/mo', desc: 'Custom n8n automations connecting your tools: CRM, email, calendar, invoicing.'},
+    'Something else': {price: 'Custom quote', desc: 'We build custom AI solutions for any business need.'}
+  };
+
+  function addMsg(text, type, delay) {
+    return new Promise(resolve => {
+      if (type === 'bot') {
+        const typing = document.createElement('div');
+        typing.className = 'typing';
+        typing.innerHTML = '<span></span><span></span><span></span>';
+        body.appendChild(typing);
+        body.scrollTop = body.scrollHeight;
+        setTimeout(() => {
+          typing.remove();
+          const div = document.createElement('div');
+          div.className = 'msg bot';
+          div.innerHTML = text;
+          body.appendChild(div);
+          body.scrollTop = body.scrollHeight;
+          resolve();
+        }, delay || 1000);
+      } else {
+        const div = document.createElement('div');
+        div.className = 'msg user';
+        div.textContent = text;
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+        resolve();
+      }
+    });
+  }
+
+  function addOptions(opts) {
+    return new Promise(resolve => {
+      setTimeout(() => {
+        const wrap = document.createElement('div');
+        wrap.className = 'msg-options';
+        opts.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.textContent = opt;
+          btn.onclick = () => handleOption(opt);
+          wrap.appendChild(btn);
+        });
+        body.appendChild(wrap);
+        body.scrollTop = body.scrollHeight;
+        resolve();
+      }, 300);
+    });
+  }
+
+  function disableOptions() {
+    body.querySelectorAll('.msg-options button').forEach(b => {
+      b.disabled = true;
+      b.style.opacity = '0.4';
+      b.style.cursor = 'default';
+    });
+  }
+
+  async function handleOption(opt) {
+    disableOptions();
+    if (state === 'init') {
+      selectedService = opt;
+      await addMsg(opt, 'user');
+      await addMsg('Great choice! ' + services[opt].desc + '<br><br>Let me ask a few quick questions to give you a personalized recommendation.', 'bot', 1200);
+      await addMsg('What type of business do you have? (e.g., restaurant, salon, clinic, e-commerce...)', 'bot', 800);
+      state = 'business_type';
+      input.focus();
+    } else if (state === 'customers') {
+      customerCount = opt;
+      await addMsg(opt, 'user');
+      await addMsg('Got it! Last question: What\'s your biggest challenge right now?', 'bot', 1000);
+      await addOptions(['Getting more customers', 'Too many manual tasks', 'No online presence', 'Slow response time', 'Other']);
+      state = 'challenge';
+    } else if (state === 'challenge') {
+      challenge = opt;
+      await addMsg(opt, 'user');
+      await showRecommendation();
+    }
+  }
+
+  async function showRecommendation() {
+    state = 'done';
+    const s = services[selectedService];
+    await addMsg(
+      '<strong>Here\'s my recommendation for you:</strong><br><br>' +
+      '\u2705 <strong>' + selectedService + '</strong> ' + s.price + '<br><br>' +
+      'Based on what you told me (' + businessType + ', ' + customerCount + ' customers/mo, challenge: ' + challenge.toLowerCase() + '), this is the perfect fit.<br><br>' +
+      'Want to get started? Book a free call:<br>' +
+      '\ud83d\udcf1 <a href="https://wa.me/358466109064" target="_blank" style="color:#a78bfa">WhatsApp: +358 46 6109064</a><br>' +
+      '\ud83d\udce7 <a href="mailto:yassinfennir@gmail.com" style="color:#a78bfa">yassinfennir@gmail.com</a><br>' +
+      '\ud83c\udf10 <a href="https://elfennir.com" target="_blank" style="color:#a78bfa">elfennir.com</a>',
+      'bot', 1500
+    );
+    await addMsg('Or if you\'re ready to go, pay directly and we\'ll start within 48 hours:', 'bot', 1000);
+    await addOptions(['\ud83d\udcb3 Pay Now']);
+    state = 'pay';
+  }
+
+  async function startChat() {
+    await addMsg('Hi! \ud83d\udc4b I\'m the El Fennir AI Assistant. I can help you find the perfect AI solution for your business. What are you looking for?', 'bot', 800);
+    await addOptions(['AI Chatbot', 'Website', 'Voice Agent', 'Automation', 'Something else']);
+    state = 'init';
+  }
+
+  window.sendUserInput = async function() {
+    const val = input.value.trim();
+    if (!val) return;
+    input.value = '';
+
+    if (state === 'business_type') {
+      businessType = val;
+      await addMsg(val, 'user');
+      await addMsg('Nice! How many customers do you serve per month?', 'bot', 1000);
+      await addOptions(['Under 50', '50-200', '200-500', '500+']);
+      state = 'customers';
+    } else if (state === 'done' || state === 'pay') {
+      await addMsg(val, 'user');
+      await addMsg('Thanks for your message! The best way to get a quick response is via WhatsApp: <a href="https://wa.me/358466109064" target="_blank" style="color:#a78bfa">+358 46 6109064</a>', 'bot', 800);
+    } else {
+      await addMsg(val, 'user');
+      await addMsg('Let me redirect you \u2014 please select one of the options above, or type your business type if asked!', 'bot', 600);
+    }
+  };
+
+  window.toggleChat = function() {
+    const bubble = document.getElementById('chatBubble');
+    const win = document.getElementById('chatWindow');
+    const isOpen = win.classList.contains('open');
+    if (isOpen) {
+      win.classList.remove('open');
+      bubble.classList.remove('open');
+    } else {
+      win.classList.add('open');
+      bubble.classList.add('open');
+      if (state === '' || !body.hasChildNodes()) {
+        startChat();
+      }
+      input.focus();
+    }
+  };
+
+  // Handle pay button
+  const origHandle = window.handleOption;
+  const origHandleOption = handleOption;
+  window.handleOption = handleOption;
+
+  // Override for pay state
+  const originalAddOptions = addOptions;
+
+  document.addEventListener('click', function(e) {
+    if (e.target.textContent === '\ud83d\udcb3 Pay Now' && state === 'pay') {
+      window.open('https://revolut.me/yelfennir', '_blank');
+    }
+  });
+
+  state = '';
+})();
+</script>
+
+</body>
+</html>
